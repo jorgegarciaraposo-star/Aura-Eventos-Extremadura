@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Eventos - Organización de Eventos en Extremadura</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4c1 50%, #d4af37 100%);
+            color: #2c2c2c;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #8b6914 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            color: #5a5a5a;
+            font-style: italic;
+        }
+
+        nav {
+            background: #2c2c2c;
+            padding: 1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            margin: 0 0.5rem;
+            display: inline-block;
+            transition: all 0.3s;
+            border-radius: 5px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background: #d4af37;
+            color: #2c2c2c;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(rgba(212, 175, 55, 0.1), rgba(255, 255, 255, 0.9));
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #2c2c2c;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: #2c2c2c;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.3);
+            border-color: #d4af37;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 1rem;
+            color: #666;
+        }
+
+        .card ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37 0%, #8b6914 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .about-section {
+            background: #f9f9f9;
+            padding: 3rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+        }
+
+        .about-section h2 {
+            color: #2c2c2c;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .about-section p {
+            color: #666;
+            line-height: 1.9;
+            margin-bottom: 1rem;
+            text-align: center;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .location {
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4c1 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .location h3 {
+            color: #2c2c2c;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .location p {
+            color: #5a5a5a;
+            font-size: 1.1rem;
+        }
+
+        .contact-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin: 3rem 0;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .contact-item h4 {
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-item p {
+            color: #666;
+        }
+
+        footer {
+            background: #2c2c2c;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+            margin: 0.5rem 0;
+        }
+
+        .highlight {
+            color: #d4af37;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Aura Eventos</div>
+        <p>Creando momentos inolvidables en Extremadura</p>
+    </header>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#eventos">Tipos de Eventos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="container">
+        <section class="hero" id="inicio">
+            <h2>Tu Evento Perfecto en Extremadura</h2>
+            <p>En Aura Eventos transformamos tus ideas en experiencias únicas e inolvidables. Con años de experiencia en la organización de eventos en toda Extremadura, nos encargamos de cada detalle para que tu celebración sea perfecta.</p>
+            <a href="#contacto" class="btn">Solicita tu Presupuesto</a>
+        </section>
+
+        <section id="servicios">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>Planificación Integral</h3>
+                    <p>Nos encargamos de todo el proceso, desde la concepción de la idea hasta la ejecución final.</p>
+                    <ul>
+                        <li>Coordinación completa</li>
+                        <li>Gestión de proveedores</li>
+                        <li>Timeline detallado</li>
+                        <li>Presupuesto personalizado</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎨</div>
+                    <h3>Diseño y Decoración</h3>
+                    <p>Creamos ambientes únicos que reflejan tu personalidad y el estilo de tu evento.</p>
+                    <ul>
+                        <li>Decoración temática</li>
+                        <li>Diseño floral</li>
+                        <li>Iluminación ambiental</li>
+                        <li>Montaje y desmontaje</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🍽️</div>
+                    <h3>Catering y Gastronomía</h3>
+                    <p>Menús personalizados con productos de calidad y la mejor gastronomía extremeña.</p>
+                    <ul>
+                        <li>Menús personalizados</li>
+                        <li>Productos locales</li>
+                        <li>Servicio profesional</li>
+                        <li>Cocina en vivo</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎵</div>
+                    <h3>Entretenimiento</h3>
+                    <p>Animación y espectáculos que harán de tu evento una experiencia memorable.</p>
+                    <ul>
+                        <li>DJ profesionales</li>
+                        <li>Música en directo</li>
+                        <li>Animación infantil</li>
+                        <li>Espectáculos especiales</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📸</div>
+                    <h3>Fotografía y Vídeo</h3>
+                    <p>Capturamos cada momento especial para que revivas tu evento siempre que quieras.</p>
+                    <ul>
+                        <li>Fotógrafo profesional</li>
+                        <li>Vídeo cinematográfico</li>
+                        <li>Photocall personalizado</li>
+                        <li>Entrega digital y álbum</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📍</div>
+                    <h3>Selección de Espacios</h3>
+                    <p>Te ayudamos a encontrar el lugar perfecto en Extremadura para tu celebración.</p>
+                    <ul>
+                        <li>Fincas y haciendas</li>
+                        <li>Salones de eventos</li>
+                        <li>Espacios al aire libre</li>
+                        <li>Hoteles y restaurantes</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <div class="location">
+            <h3>🌟 Operamos en toda Extremadura</h3>
+            <p>Badajoz • Cáceres • Mérida • Plasencia • Don Benito • Villanueva de la Serena • Almendralejo • Zafra</p>
+        </div>
+
+        <section id="eventos">
+            <h2 class="section-title">Tipos de Eventos</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-icon">💍</div>
+                    <h3>Bodas</h3>
+                    <p>El día más especial de tu vida merece ser perfecto. Organizamos bodas de ensueño con atención a cada detalle, desde la ceremonia hasta el último baile.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎂</div>
+                    <h3>Celebraciones Familiares</h3>
+                    <p>Cumpleaños, aniversarios, bautizos y comuniones. Celebra los momentos importantes con tus seres queridos en un ambiente único.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏢</div>
+                    <h3>Eventos Corporativos</h3>
+                    <p>Congresos, presentaciones, team building y cenas de empresa. Profesionalidad y elegancia para tu negocio.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎉</div>
+                    <h3>Fiestas Privadas</h3>
+                    <p>Despedidas, fiestas temáticas y celebraciones especiales. Diversión garantizada para ti y tus invitados.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="nosotros" class="about-section">
+            <h2 class="section-title">Sobre Aura Eventos</h2>
+            <p>
+                <span class="highlight">Aura Eventos</span> nace de la pasión por crear experiencias únicas e inolvidables.
+                Somos un equipo de profesionales especializados en la organización de eventos en toda Extremadura,
+                con un profundo conocimiento de los mejores espacios, proveedores y servicios de la región.
+            </p>
+            <p>
+                Nuestra filosofía se basa en la <span class="highlight">personalización y la excelencia</span>.
+                Cada evento es único y merece un tratamiento especial. Nos involucramos personalmente en cada proyecto,
+                escuchando tus necesidades y convirtiendo tus ideas en realidad.
+            </p>
+            <p>
+                Con años de experiencia en el sector, hemos organizado cientos de eventos exitosos, desde bodas íntimas
+                hasta grandes celebraciones corporativas. Nuestra <span class="highlight">red de contactos</span> en Extremadura
+                nos permite ofrecerte las mejores opciones y precios del mercado.
+            </p>
+        </section>
+
+        <section id="contacto" class="contact-section">
+            <h2 class="section-title">Contacta con Nosotros</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem;">
+                ¿Listo para comenzar a planificar tu evento? Estamos aquí para ayudarte.
+                Contacta con nosotros y recibe un presupuesto personalizado sin compromiso.
+            </p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h4>📞 Teléfono</h4>
+                    <p>+34 924 XXX XXX</p>
+                    <p>+34 678 XXX XXX</p>
+                </div>
+                <div class="contact-item">
+                    <h4>📧 Email</h4>
+                    <p>info@auraeventos.com</p>
+                    <p>eventos@auraeventos.com</p>
+                </div>
+                <div class="contact-item">
+                    <h4>📍 Ubicación</h4>
+                    <p>Extremadura, España</p>
+                    <p>Servicio en toda la región</p>
+                </div>
+                <div class="contact-item">
+                    <h4>⏰ Horario</h4>
+                    <p>Lunes - Viernes: 9:00 - 20:00</p>
+                    <p>Sábados: 10:00 - 14:00</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="mailto:info@auraeventos.com" class="btn">Solicita tu Presupuesto</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p><strong>AURA EVENTOS</strong> - Organización de Eventos en Extremadura</p>
+        <p>&copy; 2025 Aura Eventos. Todos los derechos reservados.</p>
+        <p>Creando momentos inolvidables desde el corazón de Extremadura</p>
+    </footer>
+</body>
+</html>
